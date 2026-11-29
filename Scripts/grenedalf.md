@@ -128,23 +128,7 @@ grenedalf fst \
 
 ### Calculating Fst in sliding 50kb windows
 ```
-grenedalf fst \
-  --sync-path $SYNC \
-  --reference-genome-fasta $REF \
-  --method unbiased-hudson \
-  --pool-sizes $SIZES \
-  --window-type interval \
-  --window-sliding-width 50000 \
-  --window-sliding-stride 10000 \
-  --window-average-policy valid-loci \
-  --omit-na-windows \
-  --filter-sample-min-read-depth 20 \
-  --filter-sample-max-read-depth 200 \
-  --filter-sample-min-count 2 \
-  --filter-total-only-biallelic-snps \
-  --threads 8 \
-  --out-dir fst_out \
-  --file-prefix window_50kb_
+
 ```
 
 ### References
