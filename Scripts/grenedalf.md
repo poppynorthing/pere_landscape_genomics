@@ -133,7 +133,7 @@ grenedalf fst \
   --reference-genome-fasta $REF \
   --method unbiased-hudson \
   --pool-sizes $SIZES \
-  --window-type sliding \
+  --window-type interval \
   --window-sliding-width 50000 \
   --window-sliding-stride 10000 \
   --window-average-policy valid-loci \
