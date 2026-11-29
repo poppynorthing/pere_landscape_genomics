@@ -58,8 +58,19 @@ grenedalf sync \
 ### Calculating allele frequencies per locus in each pool
 
 ```
-#!/bin/bash
+# Calculate allele frequency at each position in each pool
+grenedalf frequency \
+  --sam-path $BAMS/*.bam \
+  --reference-genome-fasta $REF \
+  --sam-min-map-qual 20 \
+  --sam-min-base-qual 20 \
+  --write-sample-alt-freq \
+  --out-dir grenedalf_frequency
+```
 
+### Filtering allele frequencies
+
+```
 # Remove sites w/ data in fewer than 25 pools and a minor allele freq of less than 0.01
 
 awk -F',' -v OFS=',' -v minpools=25 -v minmaf=0.01 '
@@ -96,19 +107,44 @@ wc -l frequency_filtered.csv
 ls -lh frequency_filtered.csv
 ```
 
-### Filtering allele frequencies
+### Calculating overall between-pool Fst
 
 ```
+grenedalf fst \
+  --sync-path "$SYNC" \
+  --reference-genome-fasta $REF \
+  --method unbiased-hudson \
+  --pool-sizes $SIZES \
+  --window-type genome \
+  --filter-sample-min-read-depth 20 \
+  --filter-sample-max-read-depth 200 \
+  --filter-sample-min-count 2 \
+  --filter-total-only-biallelic-snps \
+  --window-average-policy valid-loci \
+  --threads 8 \
+  --out-dir fst_out \
+  --file-prefix genome_wide_
 ```
 
-### Calculating between-pool Fst
-
+### Calculating Fst in sliding 50kb windows
 ```
-```
-
-### Calculating pool diversity statistics
-
-```
+grenedalf fst \
+  --sync-path $SYNC \
+  --reference-genome-fasta $REF \
+  --method unbiased-hudson \
+  --pool-sizes $SIZES \
+  --window-type sliding \
+  --window-sliding-width 50000 \
+  --window-sliding-stride 10000 \
+  --window-average-policy valid-loci \
+  --omit-na-windows \
+  --filter-sample-min-read-depth 20 \
+  --filter-sample-max-read-depth 200 \
+  --filter-sample-min-count 2 \
+  --filter-total-only-biallelic-snps \
+  --threads 8 \
+  --out-dir fst_out \
+  --file-prefix window_50kb_
 ```
 
 ### References
