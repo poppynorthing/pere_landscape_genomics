@@ -71,25 +71,9 @@ grenedalf frequency \
 ### Filtering allele frequencies
 
 ```
-# Remove sites w/ data in fewer than 25 pools and a minor allele freq of less than 0.01
+# Remove sites w/ missing data across any of the 27 pools and a minor allele freq of less than 0.01 and only keep one SNP per 10,000 bp
 
-awk -F',' -v OFS=',' -v minpools=25 -v minmaf=0.01 '
-NR==1 {print; next}
-{
-  n=0; s=0
-  for (i=5;i<=NF;i++) if ($i ~ /^[0-9.eE+-]+$/) {n++; s+=$i}
-  if (n < minpools) next
-  p = s/n
-  if (p < minmaf || p > 1-minmaf) next
-  print
-}' frequency.csv > frequency_filtered.csv
-
-wc -l frequency_filtered.csv
-ls -lh frequency_filtered.csv
-
-# Remove sites w/ data in fewer than 25 pools and a minor allele freq of less than 0.01 and only keep one SNP per 10,000 bp
-
-awk -F',' -v OFS=',' -v minpools=25 -v minmaf=0.05 -v bin=10000 '
+awk -F',' -v OFS=',' -v minpools=27 -v minmaf=0.01 -v bin=10000 '
 NR==1 {print; next}
 {
   n=0; s=0
